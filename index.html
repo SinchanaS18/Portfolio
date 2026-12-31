@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <title>Sinchana S — 3D Interactive Portfolio</title>
+    <meta
+      name="description"
+      content="Sinchana S — Final-year MCA Student & Software Engineer. Animated 3D Identity Graph portfolio with real photo proof slots and 30-second video/animated project reels."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/styles.css?v=11" />
+  </head>
+  <body data-theme="obsidian">
+    <!-- Living 60fps 3D Universe Canvas (Nebula + Icosahedron Core + Starfield + Warp Streaks) -->
+    <canvas id="universe-canvas" aria-hidden="true"></canvas>
+    <!-- Projected 3D Interactive Node Buttons -->
+    <div id="node-layer" aria-label="Interactive 3D portfolio nodes"></div>
+    <!-- App HUD, Boot Screen, Holographic Drawers, Photo Proof Stage & 30s Reel Theater -->
+    <div id="app-root"></div>
+
+    <script src="./assets/data.js?v=11"></script>
+    <script src="./assets/art.js?v=11"></script>
+    <script src="./assets/app.js?v=11"></script>
+  </body>
+</html>
