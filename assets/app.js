@@ -797,6 +797,54 @@
   // =========================================================================
   function renderDrawer() {
     if (!state.drawer) return '';
+    if (state.drawer === 'about') {
+      return `
+        <div class="drawer-backdrop" data-action="close-drawer">
+          <div class="drawer-panel" style="max-width:860px" data-stop="1">
+            <div class="drawer-head">
+              <div>
+                <div class="eyebrow">About Me</div>
+                <h2 class="drawer-title">${esc(PROFILE.name)} — ${esc(PROFILE.role)}</h2>
+                <p class="drawer-sub">${esc(PROFILE.tagline)} · ${esc(PROFILE.location)}</p>
+              </div>
+              <button type="button" class="close-btn" data-action="close-drawer">${icon('x', 13)} Back to 3D</button>
+            </div>
+            <p style="font-size:15.5px;line-height:1.72;color:#e2e9f4">${esc(PROFILE.summary)}</p>
+            <div class="reel-cards-2" style="margin-top:20px">
+              <div class="reel-mini">
+                <div class="eyebrow" style="color:var(--accent)">Backend &amp; Java</div>
+                <div style="font-size:13.5px;color:var(--muted);margin-top:6px">Core Java, Spring Boot, Spring Data JPA, REST APIs, JWT Auth, PostgreSQL/PostGIS &amp; MySQL.</div>
+              </div>
+              <div class="reel-mini">
+                <div class="eyebrow" style="color:#34d399">Full-Stack Web</div>
+                <div style="font-size:13.5px;color:var(--muted);margin-top:6px">React.js, Next.js 16, TypeScript, HTML5, CSS3, Bootstrap, PHP/AJAX &amp; responsive UI design.</div>
+              </div>
+              <div class="reel-mini">
+                <div class="eyebrow" style="color:#a78bfa">AI &amp; Cloud Security</div>
+                <div style="font-size:13.5px;color:var(--muted);margin-top:6px">Multi-cloud IAM telemetry (AWS, Azure, GCP), OCSF, Temporal Graphs, Random Forest &amp; 2× CTF 1st Place.</div>
+              </div>
+              <div class="reel-mini">
+                <div class="eyebrow" style="color:#f5b942">Problem Solving &amp; Leadership</div>
+                <div style="font-size:13.5px;color:var(--muted);margin-top:6px">LeetCode 100 Days Badge 2026, GfG DSA practice, multiple hackathons &amp; Persona+ Club Coordinator.</div>
+              </div>
+            </div>
+            <div class="chip-row" style="margin-top:20px">
+              <span class="chip" style="color:#f5b942">2× CTF 1st Place</span>
+              <span class="chip" style="color:#38bdf8">LeetCode 100d (2026)</span>
+              <span class="chip" style="color:#34d399">3× NPTEL Elite</span>
+              <span class="chip" style="color:#a78bfa">BCA CGPA 9.07</span>
+              <span class="chip" style="color:#fb7185">MCA CGPA 8.15</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+              <button type="button" class="btn-accent" data-drawer="projects">${icon('play', 12, '#05080f')} Watch 30s Reels</button>
+              <button type="button" class="btn-line" data-drawer="achievements">${icon('camera', 12)} Proof Vault</button>
+              <button type="button" class="btn-line" data-drawer="education">${icon('cap', 12)} Certificates</button>
+              <button type="button" class="btn-line" data-drawer="contact">${icon('mail', 12)} Contact Me</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
     if (state.drawer === 'projects') {
       return `
         <div class="drawer-backdrop" data-action="close-drawer">
@@ -1329,6 +1377,7 @@
         ${showUniverseCaption ? `<div class="drag-hint">Drag to orbit 360° · Scroll to zoom · Click canvas for pulse · Click any node</div>` : ''}
         <nav class="dock" aria-label="Portfolio navigation">
           <button type="button" class="dock-item ${!activeProject && !state.drawer ? 'active' : ''}" data-action="go-universe">3D Graph</button>
+          <button type="button" class="dock-item ${state.drawer === 'about' ? 'active' : ''}" data-drawer="about">About</button>
           <button type="button" class="dock-item ${state.drawer === 'projects' || activeProject ? 'active' : ''}" data-drawer="projects">Projects</button>
           <button type="button" class="dock-item ${state.drawer === 'achievements' ? 'active' : ''}" data-drawer="achievements">Proof Vault</button>
           <button type="button" class="dock-item ${state.drawer === 'skills' ? 'active' : ''}" data-drawer="skills">Skills</button>
